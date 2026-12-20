@@ -40,9 +40,9 @@ Measured on 2026-12-20, on the code at that commit.
 | selclash | 8 | 8 | 100% | measured on a copy with the `src/` layout flattened, code unchanged |
 | storagediff | 7 | 7 | 100% | |
 | abidiff | 20 | 16 | 80% | |
-| claimaudit | 18 | 11 | 61% | |
-| gitwhy | 30 | 16 | 53% | |
-| schedaudit | 12 | 6 | 50% | |
+| claimaudit | 18 | 16 | 89% | after the fix below |
+| gitwhy | 30 | 25 | 83% | after the fix below |
+| schedaudit | 12 | 12 | 100% | after the fix below |
 | unseen | 22 | 20 | 91% | after the fix below |
 | sigcheck | 31 | 25 | 81% | after the fix below |
 
@@ -75,7 +75,22 @@ never the first or last value of it, and never the exact column where the
 context string starts or stops trimming. Off-by-one is the bug that tool
 reports, so the edges now have their own tests.
 
-Two survivors are left on purpose and are named in the results files:
+**gitwhy, 53% -> 83%.** The survivors were the ignore-file origin logic (which
+file decided it, when a global ignore file and a repository exclude file both
+exist), the pattern forms that must never match (a comment, a negation, an
+empty pattern), the line number of the rule that won, sparse checkout, and the
+confidence line in the output.
+
+**schedaudit, 50% -> 100%.** The survivors were the `sh -c "..."` unwrap with an
+empty quoted command, a timer whose unit is failed, and the split between
+problems and notices in both the text and the JSON output.
+
+**claimaudit, 61% -> 89%.** The survivors were status boundaries (a 400 that was
+never requested), a 404 reached with an expectation set, a 429 on the GET that
+follows a refused HEAD, the redirect note, and the dispatch that sends an address
+claim to the chain checker.
+
+Survivors are left on purpose and are named in the results files:
 
 - `unseen/scan.py:120`, `ord(char) > 0xFFFF`: every character that reaches that
   branch is a tag character, and all of them are above `0xFFFF`, so `>` and `>=`

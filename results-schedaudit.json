@@ -2,16 +2,10 @@
   "project": "schedaudit",
   "package": "schedaudit",
   "mutants": 12,
-  "killed": 6,
-  "survived": 6,
+  "killed": 12,
+  "survived": 0,
   "errors": 0,
-  "score_percent": 50.0,
-  "survivors": [
-    "schedaudit/audit.py:106 ge->gt",
-    "schedaudit/audit.py:216 eq->ne",
-    "schedaudit/audit.py:208 ne->eq",
-    "schedaudit/cli.py:34 eq->ne",
-    "schedaudit/cli.py:83 eq->ne",
-    "schedaudit/cli.py:35 ne->eq"
-  ]
+  "killed_by_timeout": 0,
+  "score_percent": 100.0,
+  "survivors": []
 }

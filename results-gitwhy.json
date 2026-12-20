@@ -2,24 +2,16 @@
   "project": "gitwhy",
   "package": "gitwhy",
   "mutants": 30,
-  "killed": 16,
-  "survived": 14,
+  "killed": 25,
+  "survived": 5,
   "errors": 0,
-  "score_percent": 53.3,
+  "killed_by_timeout": 0,
+  "score_percent": 83.3,
   "survivors": [
     "gitwhy/checks.py:142 ge->gt",
-    "gitwhy/checks.py:76 eq->ne",
-    "gitwhy/checks.py:77 eq->ne",
     "gitwhy/checks.py:152 eq->ne",
     "gitwhy/checks.py:160 eq->ne",
-    "gitwhy/checks.py:129 ne->eq",
     "gitwhy/checks.py:138 ne->eq",
-    "gitwhy/checks.py:149 ne->eq",
-    "gitwhy/checks.py:149 ne->eq",
-    "gitwhy/checks.py:157 ne->eq",
-    "gitwhy/checks.py:85 false->true",
-    "gitwhy/checks.py:91 false->true",
-    "gitwhy/checks.py:106 minus1->minus2",
-    "gitwhy/cli.py:52 ne->eq"
+    "gitwhy/checks.py:157 ne->eq"
   ]
 }
