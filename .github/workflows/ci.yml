@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  results:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.10"
+            os: ubuntu-latest
+          - python-version: "3.12"
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Every published number is recomputable from its own counts
+        run: python -m unittest discover -s tests -v
+
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-run one published measurement from the tool it names
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/bugshunter666/csvref.git /tmp/csvref
+          python3 mutate.py --project /tmp/csvref --package csvref --json > /tmp/measured.json
+          cat /tmp/measured.json
+          python3 - <<'PY'
+          import json
+          measured = json.load(open("/tmp/measured.json"))
+          recorded = json.load(open("results-csvref.json"))
+          for key in ("mutants", "killed", "survived", "score_percent"):
+              assert measured[key] == recorded[key], (
+                  f"{key}: CI measured {measured[key]}, the record says {recorded[key]}"
+              )
+          print("csvref reproduced:", measured["killed"], "/", measured["mutants"], "=", measured["score_percent"], "%")
+          PY
