@@ -1,0 +1,15 @@
+{
+  "project": "abidiff",
+  "package": "abidiff",
+  "mutants": 20,
+  "killed": 16,
+  "survived": 4,
+  "errors": 0,
+  "score_percent": 80,
+  "survivors": [
+    "abidiff/core.py:216 gt->ge",
+    "abidiff/core.py:217 gt->ge",
+    "abidiff/core.py:320 eq->ne",
+    "abidiff/core.py:224 false->true"
+  ]
+}

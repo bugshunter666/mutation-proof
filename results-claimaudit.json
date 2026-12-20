@@ -1,0 +1,18 @@
+{
+  "project": "claimaudit",
+  "package": ".",
+  "mutants": 18,
+  "killed": 11,
+  "survived": 7,
+  "errors": 0,
+  "score_percent": 61.1,
+  "survivors": [
+    "claimaudit.py:175 lt->le",
+    "claimaudit.py:205 lt->le",
+    "claimaudit.py:169 eq->ne",
+    "claimaudit.py:178 eq->ne",
+    "claimaudit.py:195 eq->ne",
+    "claimaudit.py:308 eq->ne",
+    "claimaudit.py:311 eq->ne"
+  ]
+}

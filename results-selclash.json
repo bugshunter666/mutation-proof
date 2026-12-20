@@ -1,0 +1,10 @@
+{
+  "project": "selclash",
+  "package": "selclash",
+  "mutants": 8,
+  "killed": 8,
+  "survived": 0,
+  "errors": 0,
+  "score_percent": 100,
+  "survivors": []
+}

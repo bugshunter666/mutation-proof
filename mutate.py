@@ -62,6 +62,22 @@ def inside_string(line: str, index: int) -> bool:
     return quotes % 2 == 1
 
 
+def inside_comment(line: str, index: int) -> bool:
+    """True when the character at `index` sits inside a comment.
+
+    A mutation in a comment cannot change behaviour, so it is not a survivor of
+    anything; counting it would deflate the score for a reason the tests cannot
+    fix. This is the same rule as the string check above, for the same reason.
+    """
+    quotes = 0
+    for position, ch in enumerate(line[:index]):
+        if ch in "\"'":
+            quotes += 1
+        elif ch == "#" and quotes % 2 == 0:
+            return True
+    return False
+
+
 def compiles(path: Path) -> bool:
     """A mutant that does not parse is not a mutant; skip it rather than
     counting the syntax error as a kill."""
@@ -111,7 +127,9 @@ def main() -> int:
         for pattern, replacement, label in MUTATIONS:
             for match in list(re.finditer(pattern, original)):
                 line_start = original.rfind("\n", 0, match.start()) + 1
-                if inside_string(original[line_start : original.find("\n", match.start()) if original.find("\n", match.start()) != -1 else len(original)], match.start() - line_start):
+                line = original[line_start : original.find("\n", match.start()) if original.find("\n", match.start()) != -1 else len(original)]
+                column = match.start() - line_start
+                if inside_string(line, column) or inside_comment(line, column):
                     continue
                 mutant = original[: match.start()] + replacement + original[match.end() :]
                 if mutant == original:

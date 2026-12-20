@@ -23,9 +23,12 @@ Two things it refuses to do, because both inflate or deflate the number:
 
 - **Mutants that do not parse are skipped.** A syntax error is not a killed
   mutant; counting it as one would claim coverage the tests do not have.
-- **Matches inside string literals are skipped.** Changing text inside a message
-  or a docstring cannot change behaviour, and counting it as a survivor would
-  make the score look worse than the tests are.
+- **Matches inside string literals and comments are skipped.** Changing text in
+  a message, a docstring or a comment cannot change behaviour, and counting it
+  as a survivor would make the score look worse than the tests are. The comment
+  rule was added after a survivor in `storagediff` turned out to be a `->` inside
+  a comment: the tests could never have killed it, so it was deflating the score
+  for a reason no test can fix.
 
 ## Current numbers
 
@@ -34,14 +37,23 @@ Measured on 2026-12-20, on the code at that commit.
 | project | mutants | killed | score | note |
 |---|---|---|---|---|
 | csvref | 7 | 7 | 100% | after the fix below |
+| selclash | 8 | 8 | 100% | measured on a copy with the `src/` layout flattened, code unchanged |
+| storagediff | 7 | 7 | 100% | |
+| abidiff | 20 | 16 | 80% | |
+| claimaudit | 18 | 11 | 61% | |
 | gitwhy | 30 | 16 | 53% | |
 | schedaudit | 12 | 6 | 50% | |
 | unseen | 22 | 8 | 36% | |
-| sigcheck | 31 | 11 | 36% | |
+| sigcheck | 31 | 11 | 35% | |
 
 These are not good enough to brag about, and that is the point of publishing
 them. A tool whose tests kill a third of its mutants has tests that mostly
 prove the code runs, not that it is right.
+
+Two projects are missing from the table on purpose. `selcheck` runs 50 tests
+with a pure-Python keccak, so a full mutation pass takes longer than one session;
+it is measured next and the number goes in when it is complete. `evm-invariant-harness`
+is Solidity, and this tool mutates Python only.
 
 ## The csvref case
 

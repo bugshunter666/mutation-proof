@@ -1,0 +1,10 @@
+{
+  "project": "storagediff",
+  "package": "storagediff",
+  "mutants": 7,
+  "killed": 7,
+  "survived": 0,
+  "errors": 0,
+  "score_percent": 100,
+  "survivors": []
+}
