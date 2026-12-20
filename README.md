@@ -38,6 +38,7 @@ Measured on 2026-12-20, on the code at that commit.
 |---|---|---|---|---|
 | csvref | 7 | 7 | 100% | after the fix below |
 | selclash | 8 | 8 | 100% | measured on a copy with the `src/` layout flattened, code unchanged |
+| selcheck | 22 | 18 | 82% | four chunks; one kill by timeout |
 | storagediff | 7 | 7 | 100% | |
 | abidiff | 20 | 16 | 80% | |
 | claimaudit | 18 | 16 | 89% | after the fix below |
@@ -51,10 +52,14 @@ A low score does not mean the tool is broken; it means the tests would not have
 noticed if it were. That is why they are published: the number is the to-do
 list, and it goes up when the tests get better, not when the tool changes.
 
-Two projects are missing from the table on purpose. `selcheck` runs 50 tests
-with a pure-Python keccak, so a full mutation pass takes longer than one session;
-it is measured next and the number goes in when it is complete. `evm-invariant-harness`
-is Solidity, and this tool mutates Python only.
+`selcheck` is measured in four chunks with `--skip` and `--limit`, because its
+50-test suite with a pure-Python keccak does not finish in one session. Its 48
+candidate sites include 26 type annotations whose `->` becomes a syntax error
+when mutated; those are skipped, which leaves 22 mutants. One of the kills is a
+mutant that hung the suite and was stopped by the per-mutant timeout, and it is
+counted separately in the results file.
+
+`evm-invariant-harness` is Solidity, and this tool mutates Python only.
 
 ## What the weak numbers turned into
 

@@ -1,0 +1,17 @@
+{
+  "project": "selcheck",
+  "package": "selcheck",
+  "mutants": 22,
+  "killed": 18,
+  "survived": 4,
+  "errors": 0,
+  "killed_by_timeout": 1,
+  "score_percent": 81.8,
+  "survivors": [
+    "selcheck/__main__.py:5 eq->ne",
+    "selcheck/keccak.py:93 lt->le",
+    "selcheck/keccak.py:96 lt->le",
+    "selcheck/selectors.py:61 plus1->plus2"
+  ],
+  "method": "measured in four chunks with --skip/--limit, because a full pass over this suite exceeds one session; 26 of the 48 candidate sites are type annotations whose '->' becomes a syntax error and are skipped by the tool"
+}
