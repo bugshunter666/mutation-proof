@@ -1,0 +1,17 @@
+{
+  "project": "schedaudit",
+  "package": "schedaudit",
+  "mutants": 12,
+  "killed": 6,
+  "survived": 6,
+  "errors": 0,
+  "score_percent": 50,
+  "survivors": [
+    "schedaudit/audit.py:113 ge->gt",
+    "schedaudit/audit.py:225 eq->ne",
+    "schedaudit/audit.py:217 ne->eq",
+    "schedaudit/cli.py:34 eq->ne",
+    "schedaudit/cli.py:83 eq->ne",
+    "schedaudit/cli.py:35 ne->eq"
+  ]
+}

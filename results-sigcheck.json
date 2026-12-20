@@ -1,0 +1,31 @@
+{
+  "project": "sigcheck",
+  "package": ".",
+  "mutants": 31,
+  "killed": 11,
+  "survived": 20,
+  "errors": 0,
+  "score_percent": 35.5,
+  "survivors": [
+    "sigcheck.py:105 lt->le",
+    "sigcheck.py:108 lt->le",
+    "sigcheck.py:162 gt->ge",
+    "sigcheck.py:164 gt->ge",
+    "sigcheck.py:48 eq->ne",
+    "sigcheck.py:56 eq->ne",
+    "sigcheck.py:56 eq->ne",
+    "sigcheck.py:61 eq->ne",
+    "sigcheck.py:66 eq->ne",
+    "sigcheck.py:71 eq->ne",
+    "sigcheck.py:75 eq->ne",
+    "sigcheck.py:75 eq->ne",
+    "sigcheck.py:109 eq->ne",
+    "sigcheck.py:113 eq->ne",
+    "sigcheck.py:127 eq->ne",
+    "sigcheck.py:105 ne->eq",
+    "sigcheck.py:46 plus1->plus2",
+    "sigcheck.py:97 plus1->plus2",
+    "sigcheck.py:116 plus1->plus2",
+    "sigcheck.py:159 plus1->plus2"
+  ]
+}
