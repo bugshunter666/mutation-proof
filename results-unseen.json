@@ -2,24 +2,13 @@
   "project": "unseen",
   "package": "unseen",
   "mutants": 22,
-  "killed": 8,
-  "survived": 14,
+  "killed": 20,
+  "survived": 2,
   "errors": 0,
-  "score_percent": 36.4,
+  "killed_by_timeout": 0,
+  "score_percent": 90.9,
   "survivors": [
-    "unseen/cli.py:59 le->lt",
     "unseen/cli.py:59 lt->le",
-    "unseen/parsers.py:55 eq->ne",
-    "unseen/scan.py:81 le->lt",
-    "unseen/scan.py:81 le->lt",
-    "unseen/scan.py:91 le->lt",
-    "unseen/scan.py:91 le->lt",
-    "unseen/scan.py:119 le->lt",
-    "unseen/scan.py:119 le->lt",
-    "unseen/scan.py:128 lt->le",
-    "unseen/scan.py:120 gt->ge",
-    "unseen/scan.py:127 gt->ge",
-    "unseen/scan.py:117 eq->ne",
-    "unseen/scan.py:125 minus1->minus2"
+    "unseen/scan.py:120 gt->ge"
   ]
 }

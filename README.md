@@ -43,17 +43,49 @@ Measured on 2026-12-20, on the code at that commit.
 | claimaudit | 18 | 11 | 61% | |
 | gitwhy | 30 | 16 | 53% | |
 | schedaudit | 12 | 6 | 50% | |
-| unseen | 22 | 8 | 36% | |
-| sigcheck | 31 | 11 | 35% | |
+| unseen | 22 | 20 | 91% | after the fix below |
+| sigcheck | 31 | 25 | 81% | after the fix below |
 
-These are not good enough to brag about, and that is the point of publishing
-them. A tool whose tests kill a third of its mutants has tests that mostly
-prove the code runs, not that it is right.
+These numbers measure the quality of the tests, not the quality of the tool.
+A low score does not mean the tool is broken; it means the tests would not have
+noticed if it were. That is why they are published: the number is the to-do
+list, and it goes up when the tests get better, not when the tool changes.
 
 Two projects are missing from the table on purpose. `selcheck` runs 50 tests
 with a pure-Python keccak, so a full mutation pass takes longer than one session;
 it is measured next and the number goes in when it is complete. `evm-invariant-harness`
 is Solidity, and this tool mutates Python only.
+
+## What the weak numbers turned into
+
+Two of the scores above were raised by writing tests, not by changing the tools.
+
+**sigcheck, 35% -> 81%.** The survivors were all in the source scanner: the
+comment and string stripper, the brace scanner that finds function bodies, and
+the typehash matcher. The existing tests only ever exercised them through the
+CLI, so a mutant that stripped a comment differently, or ended a function body
+one character early, still produced a plausible report. The fix was to call
+those functions directly and assert exact output: the stripped text, the line
+count, the body of a function with nested braces, and the typehash that wins
+when two candidates score the same.
+
+**unseen, 36% -> 91%.** The survivors were every range end and every truncation
+column. The suites caught an invisible character in the middle of a range but
+never the first or last value of it, and never the exact column where the
+context string starts or stops trimming. Off-by-one is the bug that tool
+reports, so the edges now have their own tests.
+
+Two survivors are left on purpose and are named in the results files:
+
+- `unseen/scan.py:120`, `ord(char) > 0xFFFF`: every character that reaches that
+  branch is a tag character, and all of them are above `0xFFFF`, so `>` and `>=`
+  cannot differ for any input the tool can see. An equivalent mutant cannot be
+  killed by a test.
+- `unseen/cli.py:59` and `sigcheck.py:105`: the same shape, a comparison whose
+  two sides can never be equal in practice.
+
+Reporting them as survivors rather than deleting them keeps the denominator
+honest.
 
 ## The csvref case
 
