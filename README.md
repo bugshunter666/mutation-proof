@@ -49,6 +49,11 @@ Measured on 2026-12-20, on the code at that commit.
 | unseen | 22 | 20 | 91% | after the fix below |
 | sigcheck | 31 | 25 | 81% | after the fix below |
 
+Scope: these ten are measured. Eleven of the Python tools are not measured yet —
+deploymatch, accessmap, upgradediff, solmut, proxycheck, envwhere, logrotategen,
+unitgen, tlsdoctor, trustaudit, sshwhy. They are named here rather than left out, so
+the table is not read as complete.
+
 These numbers measure the quality of the tests, not the quality of the tool.
 A low score does not mean the tool is broken; it means the tests would not have
 noticed if it were. That is why they are published: the number is the to-do
