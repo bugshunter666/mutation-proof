@@ -1,5 +1,7 @@
 # mutation-proof
 
+[![ci](https://github.com/bugshunter666/mutation-proof/actions/workflows/ci.yml/badge.svg)](https://github.com/bugshunter666/mutation-proof/actions/workflows/ci.yml)
+
 A small mutation tester, and the numbers it produces for my own tools.
 
 Coverage says a line ran. It says nothing about whether the test would notice if
